@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}รายละเอียดวิชา{% endblock %}
+{% block content %}
+<h1 class="mb-3">รายละเอียดวิชา</h1>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title">{{ subj.code }} - {{ subj.name }}</h5>
+    <p class="mb-1">ผู้สอน:
+      {% if subj.teacher %}{{ subj.teacher.name }}{% else %}{{ subj.teacher_name }}{% endif %}
+    </p>
+    <p class="mb-1">หน่วยกิต: {{ subj.credit }}</p>
+    <p class="mb-1">วิชาบังคับก่อน: {{ subj.prereq_code|default:"-" }}</p>
+    <p class="mb-1">
+      ที่นั่ง:
+      {% if subj.max_seats == -1 %}
+        ไม่จำกัด
+      {% else %}
+        {{ current }} / {{ subj.max_seats }}
+      {% endif %}
+    </p>
+    <div class="mt-3">
+      <form method="post" action="{% url 'register_subject' subj.id %}">
+        {% csrf_token %}
+        <button class="btn btn-success">ลงทะเบียนวิชานี้</button>
+        <a class="btn btn-secondary" href="{% url 'subjects_list' %}">กลับ</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

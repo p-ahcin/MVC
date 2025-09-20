@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}จัดการเกรด{% endblock %}
+{% block content %}
+<h1 class="mb-4">จัดการเกรด</h1>
+
+<form method="get" class="mb-3 d-flex gap-2" style="max-width:640px">
+  <input type="text" name="q" value="{{ q }}" placeholder="ค้นหา: รหัส/ชื่อนักเรียน/รหัสวิชา/ชื่อวิชา" class="form-control">
+  <button class="btn btn-secondary">ค้นหา</button>
+</form>
+
+<table class="table table-striped align-middle">
+  <thead>
+    <tr>
+      <th>รหัสนักเรียน</th>
+      <th>ชื่อนักเรียน</th>
+      <th>รหัสวิชา</th>
+      <th>ชื่อวิชา</th>
+      <th>หน่วยกิต</th>
+      <th class="text-center">เกรด</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in regs %}
+      <tr>
+        <td>{{ r.student.student_code }}</td>
+        <td>{{ r.student.title|default:"" }}{{ r.student.first_name }} {{ r.student.last_name }}</td>
+        <td>{{ r.subject.code }}</td>
+        <td>{{ r.subject.name }}</td>
+        <td>{{ r.subject.credit }}</td>
+        <td class="text-center">{{ r.grade|default:"-" }}</td>
+        <td><a class="btn btn-primary btn-sm" href="{% url 'grade_edit' r.id %}">แก้ไข</a></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7" class="text-center text-muted">ยังไม่มีรายการ</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

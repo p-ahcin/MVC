@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}โปรไฟล์นักเรียน{% endblock %}
+{% block content %}
+<h1 class="mb-3">โปรไฟล์นักเรียน</h1>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <h2 class="mb-2">
+      {{ student.student_code }} -
+      {{ student.title|default:"" }}{{ student.first_name }} {{ student.last_name }}
+    </h2>
+    <p class="mb-1">โรงเรียน: {{ student.school }}</p>
+    <p class="mb-1">อีเมล: {{ student.email }}</p>
+    <p class="mb-0">
+      วันเกิด: {{ student.dob|date:"Y-m-d" }}
+      (อายุ: {{ student.age }} ปี)
+    </p>
+  </div>
+</div>
+
+<h4>รายวิชาที่ลงทะเบียน</h4>
+<table class="table table-striped">
+  <thead><tr><th>รหัสวิชา</th><th>ชื่อวิชา</th><th>เกรด</th></tr></thead>
+  <tbody>
+    {% for r in regs %}
+      <tr>
+        <td>{{ r.subject.code }}</td>
+        <td>{{ r.subject.name }}</td>
+        <td>{{ r.grade|default:"-" }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="3" class="text-center text-muted">ยังไม่มีรายการ</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<a class="btn btn-primary" href="{% url 'subjects_list' %}">ไปหน้าลงทะเบียนรายวิชา</a>
+{% endblock %}

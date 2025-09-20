@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}เลือกบทบาทการเข้าใช้งาน{% endblock %}
+{% block content %}
+<h1 class="mb-4">ยินดีต้อนรับ</h1>
+<p class="text-muted">กรุณาเลือกบทบาทเพื่อเข้าสู่ระบบ</p>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5 class="card-title">นักเรียน</h5>
+        <p class="card-text">เข้าสู่ระบบเพื่อเลือกลงทะเบียนรายวิชา</p>
+        <a class="btn btn-primary" href="{% url 'select_student' %}">เข้าสู่ระบบนักเรียน</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5 class="card-title">แอดมิน</h5>
+        <p class="card-text">เข้าสู่ระบบเพื่อจัดการ/กรอกเกรด</p>
+        <a class="btn btn-warning" href="{% url 'admin_login' %}">เข้าสู่ระบบแอดมิน</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

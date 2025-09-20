@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}ลงทะเบียนรายวิชา{% endblock %}
+{% block content %}
+<h1 class="mb-3">ลงทะเบียนรายวิชา</h1>
+
+<form method="get" class="mb-3 d-flex gap-2">
+  {{ form.q }}
+  <button class="btn btn-secondary">ค้นหา</button>
+</form>
+
+<table class="table table-striped align-middle">
+  <thead>
+    <tr>
+      <th>รหัส</th>
+      <th>ชื่อวิชา</th>
+      <th>หน่วยกิต</th>   {# <— เพิ่ม #}
+      <th>ผู้สอน</th>
+      <th>ที่นั่ง</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in page.object_list %}
+      <tr>
+        <td>{{ s.code }}</td>
+        <td>
+          <a href="{% url 'subject_detail' s.id %}">{{ s.name }}</a>
+          {% if s.prereq_code %}
+            <div class="small text-muted">วิชาบังคับก่อน: {{ s.prereq_code }}</div>
+          {% endif %}
+        </td>
+        <td>{{ s.credit }}</td>  {# <— แสดงหน่วยกิต #}
+        <td>{% if s.teacher %}{{ s.teacher.name }}{% else %}{{ s.teacher_name }}{% endif %}</td>
+        <td>
+          {% if s.max_seats == -1 %}
+            ไม่จำกัด
+          {% else %}
+            {{ s.current_count }} / {{ s.max_seats }}
+          {% endif %}
+        </td>
+        <td>
+          <form method="post" action="{% url 'register_subject' s.id %}">{% csrf_token %}
+            <button class="btn btn-success btn-sm">ลงทะเบียน</button>
+          </form>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="6" class="text-center text-muted">ไม่พบวิชา</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<nav aria-label="paging">
+  <ul class="pagination">
+    {% if page.has_previous %}
+      <li class="page-item"><a class="page-link" href="?page={{ page.previous_page_number }}{% if form.q.value %}&q={{ form.q.value }}{% endif %}">ก่อนหน้า</a></li>
+    {% endif %}
+    <li class="page-item disabled"><span class="page-link">หน้า {{ page.number }} / {{ page.paginator.num_pages }}</span></li>
+    {% if page.has_next %}
+      <li class="page-item"><a class="page-link" href="?page={{ page.next_page_number }}{% if form.q.value %}&q={{ form.q.value }}{% endif %}">ถัดไป</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endblock %}

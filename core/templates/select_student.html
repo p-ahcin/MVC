@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}เลือกนักเรียน{% endblock %}
+{% block content %}
+<h1 class="mb-3">เลือกนักเรียน (เข้าสู่ระบบแบบง่าย)</h1>
+<form method="post" class="card card-body shadow-sm">
+  {% csrf_token %}
+  <div class="mb-3">
+    {{ form.student.label_tag }} 
+    {{ form.student }}
+  </div>
+  <button class="btn btn-primary">ยืนยัน</button>
+</form>
+{% endblock %}

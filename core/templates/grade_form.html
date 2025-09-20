@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}แก้ไขเกรด{% endblock %}
+{% block content %}
+<h1 class="mb-3">แก้ไขเกรด</h1>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <p class="mb-1"><strong>นักเรียน:</strong> {{ reg.student.student_code }} - {{ reg.student.first_name }} {{ reg.student.last_name }}</p>
+    <p class="mb-3"><strong>วิชา:</strong> {{ reg.subject.code }} - {{ reg.subject.name }}</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-success">บันทึก</button>
+      <a class="btn btn-secondary" href="{% url 'grade_list' %}">ยกเลิก</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
